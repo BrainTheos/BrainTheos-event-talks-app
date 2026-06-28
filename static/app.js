@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const refreshBtn = document.getElementById('refresh-btn');
   const refreshIcon = document.getElementById('refresh-icon');
   const lastUpdatedText = document.getElementById('last-updated-text');
+  const exportCsvBtn = document.getElementById('export-csv-btn');
   
   // Controls
   const searchInput = document.getElementById('search-input');
@@ -151,6 +152,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     
     return length;
+  }
+
+  // Export currently filtered notes to a CSV format and trigger local download
+  function exportToCSV() {
+    if (allNotes.length === 0) {
+      alert("No data available to export.");
+      return;
+    }
+    
+    // Get currently active and filtered list of release notes
+    const filtered = allNotes.filter(note => {
+      const categoryMatches = activeCategory === 'all' || 
+                              note.type.toLowerCase() === activeCategory.toLowerCase();
+      if (!categoryMatches) return false;
+      if (searchQuery) {
+        const textContent = (note.type + ' ' + note.date + ' ' + note.summary + ' ' + note.content).toLowerCase();
+        return textContent.includes(searchQuery);
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      alert("No filtered release notes available to export.");
+      return;
+    }
+
+    // Prepare CSV Structure
+    const headers = ["Date", "Type", "Summary", "Source URL"];
+    const rows = filtered.map(note => [
+      note.date,
+      note.type,
+      note.summary,
+      note.url
+    ]);
+
+    // Format fields with quotes and handle inner quotes escaping
+    const csvContent = [
+      headers.map(h => `"${h.replace(/"/g, '""')}"`).join(","),
+      ...rows.map(row => row.map(val => `"${(val || '').replace(/"/g, '""')}"`).join(","))
+    ].join("\n");
+
+    // Build blob and trigger client download
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.setAttribute("href", url);
+    
+    const dateStr = new Date().toISOString().slice(0, 10);
+    link.setAttribute("download", `bq_release_notes_${activeCategory}_${dateStr}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   }
 
   // ==========================================================================
@@ -359,6 +413,9 @@ document.addEventListener('DOMContentLoaded', () => {
   
   // Refresh Button
   refreshBtn.addEventListener('click', () => loadReleaseNotes(true));
+  
+  // Export CSV Button
+  exportCsvBtn.addEventListener('click', exportToCSV);
   
   // Search Box
   searchInput.addEventListener('input', () => {
