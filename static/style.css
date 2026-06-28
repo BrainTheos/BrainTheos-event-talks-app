@@ -1154,3 +1154,103 @@ body.light-theme .skeleton-card {
   );
   background-size: 400% 100%;
 }
+
+/* ==========================================================================
+   DYNAMIC CATEGORY COUNTS & TOAST NOTIFICATIONS
+   ========================================================================== */
+.filter-count {
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  padding: 0.1rem 0.45rem;
+  border-radius: 50px;
+  margin-left: 0.5rem;
+  font-weight: 700;
+  transition: all var(--transition-fast);
+}
+
+.filter-tab:hover .filter-count {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+}
+
+.filter-tab.active .filter-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+body.light-theme .filter-count {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--text-secondary);
+}
+
+body.light-theme .filter-tab:hover .filter-count {
+  background: rgba(0, 0, 0, 0.12);
+  color: var(--text-primary);
+}
+
+body.light-theme .filter-tab.active .filter-count {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+}
+
+/* Toast Container & Cards */
+.toast-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 2000;
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(20, 16, 38, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-md);
+  color: #fff;
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: auto;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: all var(--transition-normal);
+  font-size: 0.9rem;
+  font-weight: 500;
+  min-width: 250px;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-icon {
+  font-size: 1.15rem;
+}
+
+.toast-icon.success {
+  color: var(--color-feature);
+}
+
+.toast-icon.info {
+  color: var(--primary-color);
+}
+
+.toast-icon.warning {
+  color: var(--color-deprecation);
+}
+
+body.light-theme .toast {
+  background: rgba(255, 255, 255, 0.95);
+  color: #0f172a;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}

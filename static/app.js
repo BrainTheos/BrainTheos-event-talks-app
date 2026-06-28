@@ -76,6 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
           hideStatusBanner();
         }
         
+        updateCategoryCounts();
         renderNotes();
       } else {
         throw new Error(data.message || 'Unknown server error');
@@ -134,6 +135,60 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function hideStatusBanner() {
     statusBanner.style.display = 'none';
+  }
+
+  // Update counts badge inside each category tab
+  function updateCategoryCounts() {
+    filterTabs.forEach(tab => {
+      const cat = tab.dataset.category;
+      let count = 0;
+      if (cat === 'all') {
+        count = allNotes.length;
+      } else {
+        count = allNotes.filter(note => note.type.toLowerCase() === cat.toLowerCase()).length;
+      }
+      
+      let badge = tab.querySelector('.filter-count');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'filter-count';
+        tab.appendChild(badge);
+      }
+      badge.textContent = count;
+    });
+  }
+
+  // Display a floating toast notification in the bottom right corner
+  function showToast(message, type = 'success') {
+    let container = document.querySelector('.toast-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.className = 'toast-container';
+      document.body.appendChild(container);
+    }
+    
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    
+    let iconClass = 'fa-solid fa-circle-check success';
+    if (type === 'info') iconClass = 'fa-solid fa-circle-info info';
+    if (type === 'warning') iconClass = 'fa-solid fa-circle-exclamation warning';
+    
+    toast.innerHTML = `
+      <i class="${iconClass} toast-icon"></i>
+      <span class="toast-message">${message}</span>
+    `;
+    
+    container.appendChild(toast);
+    
+    // Trigger slide-up animation
+    setTimeout(() => toast.classList.add('show'), 50);
+    
+    // Auto remove toast
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
   }
 
   // Helper to strip HTML tags for plain text summaries
@@ -311,17 +366,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const formattedText = `BigQuery Release Update (${note.date}) - [${note.type}]:\n${rawText}\n\nRead more: ${note.url}`;
     
     navigator.clipboard.writeText(formattedText).then(() => {
-      const originalHtml = btn.innerHTML;
-      btn.innerHTML = `<i class="fa-solid fa-check" style="color: var(--color-feature);"></i> Copied!`;
-      btn.style.borderColor = 'var(--color-feature)';
-      
-      setTimeout(() => {
-        btn.innerHTML = originalHtml;
-        btn.style.borderColor = '';
-      }, 2000);
+      showToast('Update copied to clipboard!', 'success');
     }).catch(err => {
       console.error('Could not copy text: ', err);
-      alert('Could not copy to clipboard. Please select and copy manually.');
+      showToast('Could not copy to clipboard. Please copy manually.', 'warning');
     });
   }
 
@@ -476,10 +524,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   
-  // Close modal with Escape key
+  // Document level keyboard shortcuts
   document.addEventListener('keydown', (e) => {
+    const activeEl = document.activeElement;
+    const isInput = activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.isContentEditable;
+
+    // Escape to close tweet modal
     if (e.key === 'Escape' && tweetModal.style.display === 'flex') {
       closeTweetModal();
+    }
+    
+    // '/' to focus search input
+    if (e.key === '/' && !isInput) {
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
     }
   });
 
