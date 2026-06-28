@@ -1029,3 +1029,128 @@ body {
     align-self: flex-start;
   }
 }
+
+/* ==========================================================================
+   LIGHT MODE OVERRIDES
+   ========================================================================== */
+body.light-theme {
+  --bg-color: #f1f5f9;
+  --panel-bg: rgba(255, 255, 255, 0.7);
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --card-hover-bg: rgba(255, 255, 255, 0.85);
+  
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(99, 102, 241, 0.4);
+  
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  
+  --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+  --primary-color: #4f46e5;
+  --primary-hover: #4338ca;
+}
+
+body.light-theme .glow-circle {
+  opacity: 0.15;
+}
+
+body.light-theme .title-area h1 {
+  background: linear-gradient(120deg, #0f172a 40%, #334155 90%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.light-theme .card-body h3, 
+body.light-theme .card-body h4 {
+  color: #0f172a;
+}
+
+body.light-theme .card-body a {
+  color: #4338ca;
+  border-bottom-color: rgba(67, 56, 202, 0.4);
+}
+
+body.light-theme .card-body a:hover {
+  color: #1e1b4b;
+}
+
+body.light-theme .card-body code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #db2777;
+  border-color: rgba(0, 0, 0, 0.03);
+}
+
+body.light-theme .search-box input {
+  background: rgba(255, 255, 255, 0.8);
+  color: #0f172a;
+}
+
+body.light-theme .search-box input:focus {
+  background: #ffffff;
+}
+
+body.light-theme .filter-tab {
+  background: rgba(0, 0, 0, 0.02);
+  color: #475569;
+}
+
+body.light-theme .filter-tab:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #0f172a;
+}
+
+body.light-theme .filter-tab.active {
+  color: #ffffff;
+}
+
+body.light-theme .modal-container {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #0f172a;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+body.light-theme .modal-header h2 {
+  color: #0f172a;
+}
+
+body.light-theme .modal-header h2 i {
+  color: #0f172a;
+}
+
+body.light-theme .tweet-preview-container {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .tweet-textarea {
+  color: #0f172a;
+}
+
+body.light-theme .avatar-placeholder {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+body.light-theme .modal-footer {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+body.light-theme .btn-tweet {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+body.light-theme .btn-tweet:hover {
+  background-color: #000000;
+}
+
+body.light-theme .skeleton-card {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.5) 25%,
+    rgba(255, 255, 255, 0.85) 37%,
+    rgba(255, 255, 255, 0.5) 63%
+  );
+  background-size: 400% 100%;
+}
